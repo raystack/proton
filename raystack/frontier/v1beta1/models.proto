@@ -724,7 +724,10 @@ message Usage {
   int64 amount = 6 [(buf.validate.field).int64 = {gt: 0}];
 
   // user_id is the user that triggered this usage
-  string user_id = 7;
+  string user_id = 7 [(buf.validate.field) = {
+    ignore: IGNORE_IF_ZERO_VALUE
+    string: {uuid: true}
+  }];
 
   google.protobuf.Struct metadata = 20;
   google.protobuf.Timestamp created_at = 21;
