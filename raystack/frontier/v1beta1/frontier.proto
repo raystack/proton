@@ -394,6 +394,7 @@ service FrontierService {
 
   // Prospects
   rpc CreateProspectPublic(CreateProspectPublicRequest) returns (CreateProspectPublicResponse) {}
+  rpc CreateCurrentUserProspect(CreateCurrentUserProspectRequest) returns (CreateCurrentUserProspectResponse) {}
 
   // Audit Records
   rpc CreateAuditRecord(CreateAuditRecordRequest) returns (CreateAuditRecordResponse) {}
@@ -2591,6 +2592,31 @@ message CreateProspectPublicRequest {
 }
 
 message CreateProspectPublicResponse {}
+
+message CreateCurrentUserProspectRequest {
+  string activity = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 100
+      pattern: "^[A-Za-z0-9-_]+$"
+    }
+  ];
+  string source = 2 [(buf.validate.field) = {
+    ignore: IGNORE_IF_ZERO_VALUE
+    string: {
+      max_len: 100
+      pattern: "^[A-Za-z0-9-_]+$"
+    }
+  }];
+  string org_id = 3 [(buf.validate.field) = {
+    ignore: IGNORE_IF_ZERO_VALUE
+    string: {uuid: true}
+  }];
+  google.protobuf.Struct metadata = 4;
+}
+
+message CreateCurrentUserProspectResponse {}
 
 message ListSessionsRequest {}
 
