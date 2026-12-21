@@ -161,6 +161,10 @@ service AdminService {
 
   rpc SearchInvoices(SearchInvoicesRequest) returns (SearchInvoicesResponse) {}
 
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  // buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  rpc ExportInvoices(ExportInvoicesRequest) returns (stream google.api.HttpBody) {}
+
   // Admin Self
   rpc GetCurrentAdminUser(GetCurrentAdminUserRequest) returns (GetCurrentAdminUserResponse) {}
 
@@ -668,7 +672,9 @@ message SetOrganizationKycRequest {
   string link = 3;
 }
 
-message ExportOrganizationsRequest {}
+message ExportOrganizationsRequest {
+  RQLExportRequest query = 1;
+}
 
 message SearchOrganizationsRequest {
   RQLRequest query = 1;
@@ -939,7 +945,9 @@ message SearchUsersResponse {
   RQLQueryGroupResponse group = 3;
 }
 
-message ExportUsersRequest {}
+message ExportUsersRequest {
+  RQLExportRequest query = 1;
+}
 
 message SearchUserOrganizationsRequest {
   string id = 1 [
@@ -1031,6 +1039,10 @@ message AdminCreateOrganizationResponse {
 
 message SearchInvoicesRequest {
   RQLRequest query = 1;
+}
+
+message ExportInvoicesRequest {
+  RQLExportRequest query = 1;
 }
 
 message SearchInvoicesResponse {
